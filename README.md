@@ -13,9 +13,3 @@ Static screening of Solidity token contracts for issuer-controlled manipulation.
 
 To screen a real token, save its verified source from Etherscan or BscScan as a .sol file
 in a folder, add a label entry to a labels.json, and run with -dir pointing at that folder.
-
-## Not yet built
-
-R5 honeypot simulation (needs Anvil and an RPC endpoint), R3, R4, R6 to R8, and
-explorer fetching. The parser is lexical; the final project should move to the
-solc AST or Slither's IR (see paper section 4.4).
