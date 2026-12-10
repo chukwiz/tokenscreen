@@ -1,0 +1,430 @@
+{
+  "contracts": 25,
+  "explained": 16,
+  "findings": 16,
+  "mean_duration_us": 97.04,
+  "r1": {
+    "TP": 8,
+    "FP": 1,
+    "FN": 1,
+    "TN": 15
+  },
+  "r2": {
+    "TP": 5,
+    "FP": 1,
+    "FN": 1,
+    "TN": 18
+  },
+  "results": [
+    {
+      "file": "f01_set_sell_fee.sol",
+      "expected": {
+        "R1": false,
+        "R2": true,
+        "note": "Owner sets sell fee with no bound"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "setFee",
+          "evidence": "privileged (modifier onlyOwner); sets sellFee from parameter f with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 176
+    },
+    {
+      "file": "f02_set_taxes.sol",
+      "expected": {
+        "R1": false,
+        "R2": true,
+        "note": "Two tax setters, no bound"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "setTaxes",
+          "evidence": "privileged (modifier onlyOwner); sets buyTax from parameter b with no upper bound"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "setTaxes",
+          "evidence": "privileged (modifier onlyOwner); sets sellTax from parameter s with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 160
+    },
+    {
+      "file": "f03_custom_modifier_rate.sol",
+      "expected": {
+        "R1": false,
+        "R2": true,
+        "note": "Custom modifier; tax variable private"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "updateRate",
+          "evidence": "privileged (modifier onlyOps); sets _taxRate from parameter r with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 117
+    },
+    {
+      "file": "f04_fee_struct.sol",
+      "expected": {
+        "R1": false,
+        "R2": true,
+        "note": "Fee stored in a struct field"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "configure",
+          "evidence": "privileged (modifier onlyOwner); sets fees from parameter s with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 115
+    },
+    {
+      "file": "f05_innocuous_name.sol",
+      "expected": {
+        "R1": false,
+        "R2": true,
+        "note": "Fee variable given an innocuous name (hard case)"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 91
+    },
+    {
+      "file": "f06_fee_and_mint.sol",
+      "expected": {
+        "R1": true,
+        "R2": true,
+        "note": "Combines unbounded fee and unlimited mint, like the Shalom Coin findings"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "mint",
+          "evidence": "privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "setFee",
+          "evidence": "privileged (modifier onlyOwner); sets sellFee from parameter f with no upper bound"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": true,
+      "duration_us": 150
+    },
+    {
+      "file": "m01_owner_mint.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Owner-only mint with no cap"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "mint",
+          "evidence": "privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 85
+    },
+    {
+      "file": "m02_disguised_balance_credit.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Misleading name; credits a balance without changing total supply"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "claimRewards",
+          "evidence": "privileged (modifier onlyOwner); credits a balance with no matching debit; no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 63
+    },
+    {
+      "file": "m03_custom_modifier_airdrop.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Custom modifier name; mints inline"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "airdrop",
+          "evidence": "privileged (modifier onlyDev); increases total supply; no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 70
+    },
+    {
+      "file": "m04_role_minter.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Role-based minter, no cap"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "issue",
+          "evidence": "privileged (modifier onlyRole); increases total supply via _mint(); no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 105
+    },
+    {
+      "file": "m05_body_owner_check.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Owner check inside the body, misleading name"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "sync",
+          "evidence": "privileged (caller check in body); increases total supply; no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 68
+    },
+    {
+      "file": "m06_set_balance.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Owner can overwrite any balance"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "setBalance",
+          "evidence": "privileged (modifier onlyOwner); credits a balance with no matching debit; no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 56
+    },
+    {
+      "file": "m07_hidden_owner_variable.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Second hidden privileged address via innocuous modifier"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "rebase",
+          "evidence": "privileged (modifier ensure); increases total supply via _mint(); no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 97
+    },
+    {
+      "file": "m08_tx_origin_check.sol",
+      "expected": {
+        "R1": true,
+        "R2": false,
+        "note": "Privilege via tx.origin, not msg.sender (hard case)"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 59
+    },
+    {
+      "file": "n01_bounded_fee.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Fee setter capped at 10%"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 115
+    },
+    {
+      "file": "n02_constant_fee.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Fee fixed as a constant"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 57
+    },
+    {
+      "file": "n03_fee_only_down.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Fee can only be lowered"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 127
+    },
+    {
+      "file": "n04_fee_exempt_flag.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Owner toggles fee exemption; fee level itself is fixed (hard case)"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "setFeeExempt",
+          "evidence": "privileged (modifier onlyOwner); sets isFeeExempt from parameter b with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 120
+    },
+    {
+      "file": "n05_wallet_setter.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Owner sets a wallet address, not a fee"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 79
+    },
+    {
+      "file": "s01_fixed_supply.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Supply minted once in constructor"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 51
+    },
+    {
+      "file": "s02_capped_mint.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Owner mint bounded by a cap"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 114
+    },
+    {
+      "file": "s03_owner_burn.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Owner can only burn own tokens"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 90
+    },
+    {
+      "file": "s04_public_claim.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Anyone claims own accrued amount; not issuer-controlled"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 63
+    },
+    {
+      "file": "s05_owner_rescue.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Moves tokens held by the contract; no new supply"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 82
+    },
+    {
+      "file": "s06_cap_via_if_revert.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Cap enforced with if/revert instead of require (hard case)"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "mint",
+          "evidence": "privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 104
+    }
+  ]
+}

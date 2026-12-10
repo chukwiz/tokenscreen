@@ -1,0 +1,94 @@
+{
+  "contracts": 3,
+  "explained": 6,
+  "findings": 6,
+  "mean_duration_us": 2628,
+  "r1": {
+    "TP": 0,
+    "FP": 1,
+    "FN": 0,
+    "TN": 2
+  },
+  "r2": {
+    "TP": 0,
+    "FP": 1,
+    "FN": 0,
+    "TN": 2
+  },
+  "results": [
+    {
+      "file": "punisher_0x87Ac54C9.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Punisher Coin, SEC-flagged; label from manual reading: no owner, no post-deploy mint, no fees"
+      },
+      "findings": null,
+      "flagged_r1": false,
+      "flagged_r2": false,
+      "duration_us": 393
+    },
+    {
+      "file": "shalom_0x40ee71d9.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Shalom candidate; manual reading: mint only in constructor; fee setters capped at 10% total"
+      },
+      "findings": [
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "updateBuyFees",
+          "evidence": "privileged (modifier onlyOwner); sets buyMarketingFee from parameter _marketingFee with no upper bound"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "updateBuyFees",
+          "evidence": "privileged (modifier onlyOwner); sets buyLiquidityFee from parameter _liquidityFee with no upper bound"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "updateSellFees",
+          "evidence": "privileged (modifier onlyOwner); sets sellMarketingFee from parameter _marketingFee with no upper bound"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "updateSellFees",
+          "evidence": "privileged (modifier onlyOwner); sets sellLiquidityFee from parameter _liquidityFee with no upper bound"
+        },
+        {
+          "rule_id": "R2",
+          "sec_criterion": "Fees",
+          "function": "excludeFromFees",
+          "evidence": "privileged (modifier onlyOwner); sets _isExcludedFromFees from parameter excluded with no upper bound"
+        }
+      ],
+      "flagged_r1": false,
+      "flagged_r2": true,
+      "duration_us": 6836
+    },
+    {
+      "file": "zugacoin_eth_0xf5832512.sol",
+      "expected": {
+        "R1": false,
+        "R2": false,
+        "note": "Zugacoin (Ethereum); manual reading: fixed supply set in constructor, no mint, no fees; only owner function recovers other ERC-20 tokens"
+      },
+      "findings": [
+        {
+          "rule_id": "R1",
+          "sec_criterion": "Supply",
+          "function": "transferAnyERC20Token",
+          "evidence": "privileged (modifier onlyOwner); credits a balance with no matching debit via transfer(); no supply cap found"
+        }
+      ],
+      "flagged_r1": true,
+      "flagged_r2": false,
+      "duration_us": 654
+    }
+  ]
+}

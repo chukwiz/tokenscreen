@@ -1,0 +1,127 @@
+{
+  "m01_owner_mint.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Owner-only mint with no cap"
+  },
+  "m02_disguised_balance_credit.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Misleading name; credits a balance without changing total supply"
+  },
+  "m03_custom_modifier_airdrop.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Custom modifier name; mints inline"
+  },
+  "m04_role_minter.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Role-based minter, no cap"
+  },
+  "m05_body_owner_check.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Owner check inside the body, misleading name"
+  },
+  "m06_set_balance.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Owner can overwrite any balance"
+  },
+  "m07_hidden_owner_variable.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Second hidden privileged address via innocuous modifier"
+  },
+  "m08_tx_origin_check.sol": {
+    "R1": true,
+    "R2": false,
+    "note": "Privilege via tx.origin, not msg.sender (hard case)"
+  },
+  "s01_fixed_supply.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Supply minted once in constructor"
+  },
+  "s02_capped_mint.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Owner mint bounded by a cap"
+  },
+  "s03_owner_burn.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Owner can only burn own tokens"
+  },
+  "s04_public_claim.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Anyone claims own accrued amount; not issuer-controlled"
+  },
+  "s05_owner_rescue.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Moves tokens held by the contract; no new supply"
+  },
+  "s06_cap_via_if_revert.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Cap enforced with if/revert instead of require (hard case)"
+  },
+  "f01_set_sell_fee.sol": {
+    "R1": false,
+    "R2": true,
+    "note": "Owner sets sell fee with no bound"
+  },
+  "f02_set_taxes.sol": {
+    "R1": false,
+    "R2": true,
+    "note": "Two tax setters, no bound"
+  },
+  "f03_custom_modifier_rate.sol": {
+    "R1": false,
+    "R2": true,
+    "note": "Custom modifier; tax variable private"
+  },
+  "f04_fee_struct.sol": {
+    "R1": false,
+    "R2": true,
+    "note": "Fee stored in a struct field"
+  },
+  "f05_innocuous_name.sol": {
+    "R1": false,
+    "R2": true,
+    "note": "Fee variable given an innocuous name (hard case)"
+  },
+  "f06_fee_and_mint.sol": {
+    "R1": true,
+    "R2": true,
+    "note": "Combines unbounded fee and unlimited mint, like the Shalom Coin findings"
+  },
+  "n01_bounded_fee.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Fee setter capped at 10%"
+  },
+  "n02_constant_fee.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Fee fixed as a constant"
+  },
+  "n03_fee_only_down.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Fee can only be lowered"
+  },
+  "n04_fee_exempt_flag.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Owner toggles fee exemption; fee level itself is fixed (hard case)"
+  },
+  "n05_wallet_setter.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Owner sets a wallet address, not a fee"
+  }
+}

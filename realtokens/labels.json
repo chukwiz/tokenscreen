@@ -1,0 +1,17 @@
+{
+  "punisher_0x87Ac54C9.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Punisher Coin, SEC-flagged; label from manual reading: no owner, no post-deploy mint, no fees"
+  },
+  "shalom_0x40ee71d9.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Shalom candidate; manual reading: mint only in constructor; fee setters capped at 10% total"
+  },
+  "zugacoin_eth_0xf5832512.sol": {
+    "R1": false,
+    "R2": false,
+    "note": "Zugacoin (Ethereum); manual reading: fixed supply set in constructor, no mint, no fees; only owner function recovers other ERC-20 tokens"
+  }
+}

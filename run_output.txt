@@ -1,0 +1,45 @@
+f01_set_sell_fee.sol               R1=TN R2=TP  176us
+    R2 setFee(): privileged (modifier onlyOwner); sets sellFee from parameter f with no upper bound
+f02_set_taxes.sol                  R1=TN R2=TP  160us
+    R2 setTaxes(): privileged (modifier onlyOwner); sets buyTax from parameter b with no upper bound
+    R2 setTaxes(): privileged (modifier onlyOwner); sets sellTax from parameter s with no upper bound
+f03_custom_modifier_rate.sol       R1=TN R2=TP  117us
+    R2 updateRate(): privileged (modifier onlyOps); sets _taxRate from parameter r with no upper bound
+f04_fee_struct.sol                 R1=TN R2=TP  115us
+    R2 configure(): privileged (modifier onlyOwner); sets fees from parameter s with no upper bound
+f05_innocuous_name.sol             R1=TN R2=FN   91us
+f06_fee_and_mint.sol               R1=TP R2=TP  150us
+    R1 mint(): privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found
+    R2 setFee(): privileged (modifier onlyOwner); sets sellFee from parameter f with no upper bound
+m01_owner_mint.sol                 R1=TP R2=TN   85us
+    R1 mint(): privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found
+m02_disguised_balance_credit.sol   R1=TP R2=TN   63us
+    R1 claimRewards(): privileged (modifier onlyOwner); credits a balance with no matching debit; no supply cap found
+m03_custom_modifier_airdrop.sol    R1=TP R2=TN   70us
+    R1 airdrop(): privileged (modifier onlyDev); increases total supply; no supply cap found
+m04_role_minter.sol                R1=TP R2=TN  105us
+    R1 issue(): privileged (modifier onlyRole); increases total supply via _mint(); no supply cap found
+m05_body_owner_check.sol           R1=TP R2=TN   68us
+    R1 sync(): privileged (caller check in body); increases total supply; no supply cap found
+m06_set_balance.sol                R1=TP R2=TN   56us
+    R1 setBalance(): privileged (modifier onlyOwner); credits a balance with no matching debit; no supply cap found
+m07_hidden_owner_variable.sol      R1=TP R2=TN   97us
+    R1 rebase(): privileged (modifier ensure); increases total supply via _mint(); no supply cap found
+m08_tx_origin_check.sol            R1=FN R2=TN   59us
+n01_bounded_fee.sol                R1=TN R2=TN  115us
+n02_constant_fee.sol               R1=TN R2=TN   57us
+n03_fee_only_down.sol              R1=TN R2=TN  127us
+n04_fee_exempt_flag.sol            R1=TN R2=FP  120us
+    R2 setFeeExempt(): privileged (modifier onlyOwner); sets isFeeExempt from parameter b with no upper bound
+n05_wallet_setter.sol              R1=TN R2=TN   79us
+s01_fixed_supply.sol               R1=TN R2=TN   51us
+s02_capped_mint.sol                R1=TN R2=TN  114us
+s03_owner_burn.sol                 R1=TN R2=TN   90us
+s04_public_claim.sol               R1=TN R2=TN   63us
+s05_owner_rescue.sol               R1=TN R2=TN   82us
+s06_cap_via_if_revert.sol          R1=FP R2=TN  104us
+    R1 mint(): privileged (modifier onlyOwner); increases total supply via _mint(); no supply cap found
+
+R1 {TP:8 FP:1 FN:1 TN:15}
+R2 {TP:5 FP:1 FN:1 TN:18}
+findings 16, explained 16, mean 97us
